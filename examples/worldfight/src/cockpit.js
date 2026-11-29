@@ -395,15 +395,21 @@ function blipAt(g, n, craft, cos, sin, reach, midX, midY, w, h) {
 // Where a missile's spark may go, nearest first: its own pixel, then the ones around it.
 const SPARK_TRIES = [0, 0, -1, 0, 1, 0, 0, 1, 0, -1, -1, 1, 1, 1, -1, -1, 1, -1, -2, 0, 2, 0, 0, 2, 0, -2]
 
-/** The first pixel near (px, py), on the screen, that no enemy's mark covers, packed as x × 1024 + y. */
+/** The first pixel near (px, py), on the screen, that neither the craft's arrow nor an enemy's mark covers, packed as x × 1024 + y. */
 function freeSpot(g, px, py, big, craft, cos, sin, reach, midX, midY, w, h) {
   for (let t = 0; t < SPARK_TRIES.length; t += 2) {
     const x = px + SPARK_TRIES[t]
     const y = py + SPARK_TRIES[t + 1]
     if (x < 0 || x >= w || y < 0 || y >= h) continue
+    if (onCraft(x, y, midX, midY)) continue // white on the craft's white arrow would not show
     if (!onEnemy(g, x, y, big, craft, cos, sin, reach, midX, midY, w, h)) return x * 1024 + y
   }
   return px * 1024 + py // a crowd of enemies all round: the spark goes where the missile is
+}
+
+/** Whether radar pixel (x, y) is part of the craft's arrow, drawn in drawMap: one pixel, then three, then five. */
+function onCraft(x, y, midX, midY) {
+  return (y === midY - 2 && x === midX) || (y === midY - 1 && Math.abs(x - midX) <= 1) || (y === midY && Math.abs(x - midX) <= 2)
 }
 
 /** Whether an enemy's mark covers radar pixel (x, y): its 1 × 1 or 2 × 2 box, or the spark above one that attacks. */
