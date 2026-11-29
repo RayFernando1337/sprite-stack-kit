@@ -1,5 +1,7 @@
 # Feedback
 
+Contents: What answers what · Shake · Flash · A blast · Debris and sparks · Smoke · Glow, corners, grain · Clouds that part · Wake over the sea · The sights.
+
 Everything here is Dash's design unless it says "kit". His version blends colours for smoke, foam and rings. This kit dithers them instead, and the recipes below say how.
 
 ## What answers what

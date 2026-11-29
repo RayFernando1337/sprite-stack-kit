@@ -1,5 +1,7 @@
 # New game
 
+Contents: 1. Look before you ask · 2. Ask once · 3. Write the brief and get a yes · 4. Build in small steps · 5. Hold it to the fun bar · Report.
+
 You own the build. The user owns what the game is: what they control, the views, the look, what is in and what is out. An answer the user did not give is not a "no". Only the user's own words take something out of the game.
 
 ## 1. Look before you ask

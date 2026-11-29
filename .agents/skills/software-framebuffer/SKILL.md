@@ -1,6 +1,7 @@
 ---
 name: software-framebuffer
-description: "How the low-resolution picture works in sprite-stack-kit: the Uint32Array of packed colours, the depth array, the order a frame is drawn in, integer upscaling with hard pixels, dithering instead of blending, and page elements over the canvas for hints and buttons. Use when drawing anything new into the picture, adding an effect (flash, glow, vignette, screen shake), fixing blurry or misaligned pixels, handling resize or high-DPI screens, or adding hints, menus or buttons to the page."
+description: "The kit's one low-resolution picture: color and depth buffers, frame order, dithered fades, scaling to the page, and page buttons over the canvas. Use when changing how a frame is built or shown, fixing blurry pixels, or adding a whole-picture effect."
+license: MIT
 ---
 
 # The picture

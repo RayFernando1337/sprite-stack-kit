@@ -10,7 +10,7 @@ Every line you change traces back to something you saw go wrong.
 
    If you cannot make it happen, say so. Do not fix a guess.
 2. **Write the rule or check that fails because of it**, in `states.js`, or in `scripts/check.mjs` for a promise every game makes. See it fail.
-3. **Find where the game first goes wrong** and fix it there. Do not add a special case for the one path that showed it.
+3. **Find where the game first goes wrong** and fix it there.
 4. The new rule passes. Run the three checks in the entry skill.
 
 **Report:** what was broken, the cause, the fix, and the failing then passing output.

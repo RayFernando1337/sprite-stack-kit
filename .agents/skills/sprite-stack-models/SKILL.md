@@ -1,6 +1,7 @@
 ---
 name: sprite-stack-models
-description: "How to make, change, encode and draw sprite-stacked models in sprite-stack-kit: the grid of palette indices, sculpting shapes in code, three-tone shading, run-length base64 encoding, buildModel and drawStack, and cutting a model from four flat drawings with bun run views. Use when changing the craft's shape or colours, adding another object (enemy, boat, building, pickup), converting pixel art, a four-view sheet or slices into a model, fixing holes or wrong draw order in a stack, or adding flames, trails or an outline to a model."
+description: "Makes, edits, encodes and draws stacked models in sprite-stack-kit, including cutting one from a four-view sheet with bun run views. Use when changing the craft or adding a boat, enemy or building, or when a stack has holes or draws in the wrong order."
+license: MIT
 ---
 
 # Stacked models

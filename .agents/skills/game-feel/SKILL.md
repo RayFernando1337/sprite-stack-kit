@@ -1,6 +1,7 @@
 ---
 name: game-feel
-description: "How motion and controls are done in sprite-stack-kit: frame-rate independent smoothing, banking and pitching, click versus hold on one button, ground following, idle autopilot, wingtip trails, flickering flames, and the fixed pool that every particle uses. Use when tuning how the craft handles, adding controls (keys, touch, gamepad), or adding a trail or a simple particle. For weapons, enemies, explosions, smoke, screen shake, slow motion and sound, use the combat-and-juice skill."
+description: "Controls and motion in the kit: easing, banking, click vs hold, ground following, keys, touch and gamepad, trails, flames and particle pools. Use when tuning handling or adding a control. Not for weapons, enemies, explosions or sound (use combat-and-juice)."
+license: MIT
 ---
 
 # Motion and controls
@@ -84,20 +85,11 @@ The oldest particle is overwritten when the pool is full. Nothing is allocated a
 
 Another craft or a boat is another pose plus a few numbers of state, drawn with `drawStack`. Keep them in arrays made once, and steer each with the same easing as the player.
 
-Everything past that is in the `combat-and-juice` skill, at `.agents/skills/combat-and-juice/SKILL.md`. Read it before you add any of these:
-
-| You are adding | Its file there |
-| --- | --- |
-| A gun, rounds, missiles, lock-on, hit tests | `weapons.md` |
-| Enemies, their attacks, a dodge, slow motion, a hull | `enemies.md` |
-| Explosions, smoke, sparks, screen shake, flash, glow, a wake, clouds that part | `feedback.md` |
-| Sound. The starter is silent, and sound is made in code with no files | `sound.md` |
-| A way to tell whether it is fun with nobody playing | `playtest.md` |
+Weapons, enemies, explosions, smoke, shake, flash, glow, slow motion, sound and fun tests are in the `combat-and-juice` skill (`../combat-and-juice/SKILL.md`). Read it before you add any of them. It routes to its own files.
 
 ## Mistakes to avoid
 
+The entry skill's rules (no `Math.random()`, nothing created in the frame loop) apply here. Beyond them:
+
 - **Snapping.** Setting a value directly when it should ease.
-- **Frame-count timing.** `value += 0.1` per frame runs twice as fast at 120 frames per second. Multiply by `dt`.
-- **`Math.random()` in effects.** It breaks repeatable frames, and the checks will fail.
-- **Arrays that grow.** `push` and `splice` in the frame loop cause pauses. Use pools.
-- **Page code inside the game.** The game must run with no browser for the checks.
+- **`dt` from the frame count.** Use the clamped `dt` that `update` receives, never a fixed step per frame.

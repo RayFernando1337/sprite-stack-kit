@@ -1,6 +1,7 @@
 ---
 name: verify-states
-description: "How to check a game in every state it can reach, not just the cases someone thought of: the per-game state map (states.js) of player steps, states and rules, and the walker (bun run states) that tries every order of steps on the real game and reports the shortest path to a broken rule. Use when adding any feature with states or modes (views, health, lives, score, enemies, menus, pause, weapons, pickups), when a bug only appears after a certain order of actions, or before saying a feature is done."
+description: "Writes a game's states.js map and runs bun run states to try every order of player steps and report the shortest path to a broken rule. Use for any feature with states or modes, or a bug that needs a certain order of actions."
+license: MIT
 ---
 
 # Checking every state
@@ -76,7 +77,7 @@ every state the map can reach was visited
 
 1. Replay the listed steps by hand, or in a snapshot, and see it.
 2. Decide which is wrong: the game, or the rule. A rule that was never true is fixed in the open, with a reason.
-3. Fix the game where it first goes wrong. Do not add a special case for that one path.
+3. Fix the game where it first goes wrong.
 4. Run the walk again.
 
 ## Keep the map small
@@ -88,4 +89,4 @@ every state the map can reach was visited
 
 ## Where this comes from
 
-The idea comes from model checking with TLA+, and from the formal verification and statechart skills in Lauren Tan's pstack. This kit drops the separate model: the game is repeatable, so the walker can drive the real code.
+TLA+ model checking, by way of the formal verification and statechart skills in Lauren Tan's pstack. The kit drops the separate model and walks the real game, since the game is repeatable.

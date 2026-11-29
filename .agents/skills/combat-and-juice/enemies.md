@@ -1,5 +1,7 @@
 # Enemies, threats and the dodge
 
+Contents: An enemy is a craft with three states · The enemy's missile · Slow motion: two clocks · The counter-attack · The hull · Losing the craft.
+
 Everything here is Dash's design unless it says "kit". Distances are world pixels.
 
 ## An enemy is a craft with three states

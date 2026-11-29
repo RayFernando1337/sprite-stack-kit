@@ -1,6 +1,7 @@
 ---
 name: check-your-work
-description: "How to verify a change to a sprite-stack-kit game: the headless checks (bun run check, bun test), saving and looking at frames (bun run snapshot), trying the game in a browser, measuring frame time, redrawing the documents' figures, and adding a check for a new feature. Use before saying any change to a game is done, when a frame looks wrong, when something is slow, or when adding a feature that needs its own check."
+description: "How to prove a change to a kit game works: bun run check, snapshots to look at, a browser pass, frame time, and adding a check. Use before calling any change done, or when a frame looks wrong or runs slow."
+license: MIT
 ---
 
 # Checking a change
@@ -104,7 +105,7 @@ A feature of one game is protected by rules in that game's `states.js`. When you
 
 `fly(game, frames, each)` advances the game at 60 steps a second and returns the last frame. `check(name, ok, detail)` records the result. Write the name as a plain statement of what should be true.
 
-Then break the feature on purpose, see the check fail, and put the feature back. A check that cannot fail protects nothing.
+Then break the feature on purpose, see the check fail, and put the feature back.
 
 ## 6. Redraw the figures when the starter's drawing changes
 

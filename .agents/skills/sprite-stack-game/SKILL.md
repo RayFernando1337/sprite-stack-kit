@@ -1,6 +1,8 @@
 ---
 name: sprite-stack-game
-description: "The entry point for making or changing a sprite-stack-kit game: a pixel-art game that looks 3D with no 3D engine, made of sprite stacks on a hand-written software renderer. Finds the kit's tools, matches the request to a playbook (new game, feature, reskin, bug fix, learn) and names the skill for each part of the code. Use when the user wants to make a game like the pixel fighter jet demo (flying, dogfights, boats, dragons), mentions sprite stacking or 'no 3D engine', wants to add to, reskin, fix or make more fun a game built with the kit, or wants to understand how the technique works."
+description: "Entry point for making or changing a sprite-stack-kit game, pixel art that looks 3D with no 3D engine. Finds the kit's tools, picks a playbook (new game, feature, reskin, bug fix, learn) and names the skill for each file. Use for a game like the pixel fighter jet, sprite stacking, 'no 3D engine', or any change to a kit game."
+license: MIT
+compatibility: Needs Bun and git. Clones the kit from GitHub when the skills are installed on their own.
 ---
 
 # sprite-stack-kit: start here
@@ -16,11 +18,11 @@ bun --version    # the tools need Bun. If it is missing, ask the user to install
 
 - Run every `bun` command from the kit's folder. Paths such as `scripts/`, `docs/` and `examples/starter` are inside it.
 - A game can live anywhere. The tools take a path inside the kit, `--game examples/<name>`, or an absolute path, `--game /path/to/<name>`. In someone else's project, put the game in their project, not in the clone.
-- The other skills are the folders beside this one.
+- Every other skill named here is at `../<name>/SKILL.md` from this file, wherever the skills were installed.
 
 ## Pick a playbook
 
-Say the user's goal back in one sentence. Match it to a playbook, read `playbooks/<name>.md` beside this file, and put its steps in your todo list, if you have one, before you do anything else.
+Say the user's goal back in one sentence. Match it to a playbook, read `playbooks/<name>.md` beside this file, and put its steps in your todo list, if you have one, before you do anything else. A step you decide not to do stays in the list as `skip: <reason>`, so the user sees what was left out and why.
 
 | Playbook | The user wants |
 | --- | --- |
@@ -67,7 +69,16 @@ bun run states --game examples/<name>     # every state the game can reach keeps
 bun run snapshot --game examples/<name>   # then look at the frames, if you can
 ```
 
-Leave out `--game` for the starter. A frame can pass every check and still look wrong, so look. Fix the cause of a failure and never loosen a check or a rule to pass. If a rule was never true, change it and say so. If two fixes for one problem have failed, question what both assumed. Say plainly what you could not check. The `check-your-work` skill has the details.
+Leave out `--game` for the starter. These rules hold in every skill and playbook, and the others point back here rather than repeat them:
+
+- A frame can pass every check and still look wrong, so look.
+- Fix the cause where the game first goes wrong. No special case for the one path that showed it.
+- Never loosen a check or a rule to pass. If a rule was never true, change it and say so.
+- A new check or rule counts only after you have seen it fail on a break made on purpose.
+- If two fixes for one problem have failed, question what both assumed.
+- Say plainly what you could not check.
+
+The `check-your-work` skill has the tools.
 
 ## The skill for each part
 

@@ -1,5 +1,7 @@
 # Weapons
 
+Contents: The cannon · Lock-on · The missile · Hit tests · Controls.
+
 Everything here is Dash's design unless it says "kit". Speeds are world pixels per second for a craft that cruises at 84.
 
 ## The cannon

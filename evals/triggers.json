@@ -1,0 +1,22 @@
+[
+  { "query": "I want to make a game like that pixel fighter jet thing, but with a boat", "expect": "sprite-stack-game" },
+  { "query": "Read START.md and follow it. I want to make a game.", "expect": "sprite-stack-game" },
+  { "query": "make it a dragon flying over a desert instead of a jet", "expect": "sprite-stack-game" },
+  { "query": "how does this fake 3D trick work without polygons?", "expect": "sprite-stack-game" },
+  { "query": "the plane clips through the hills when I dive", "expect": "sprite-stack-game" },
+  { "query": "turn my four-view car drawing into a stacked model", "expect": "sprite-stack-models" },
+  { "query": "add snowy mountains and a frozen lake to the world", "expect": "stacked-terrain" },
+  { "query": "add an isometric camera view", "expect": "one-camera-views" },
+  { "query": "put a score and a health bar on the screen", "expect": "cockpit-and-hud" },
+  { "query": "the pixels look blurry on my retina laptop", "expect": "software-framebuffer" },
+  { "query": "steering feels floaty, make the turns snappier and add gamepad support", "expect": "game-feel" },
+  { "query": "the game works but it's kind of boring, add enemies that shoot back", "expect": "combat-and-juice" },
+  { "query": "after you switch views and roll at the same time the camera gets stuck", "expect": "verify-states" },
+  { "query": "is this change done? make sure nothing broke", "expect": "check-your-work" },
+  { "query": "how did Dash do the missile dodge in his original game?", "expect": "study-the-reference" },
+  { "query": "write a Three.js scene with a rotating cube", "expect": "none" },
+  { "query": "translate the README into Japanese", "expect": "none" },
+  { "query": "set up GitHub Actions to run bun test on every push", "expect": "none" },
+  { "query": "draw me a pixel art avatar as a PNG", "expect": "none" },
+  { "query": "fix the CSS on my React landing page", "expect": "none" }
+]

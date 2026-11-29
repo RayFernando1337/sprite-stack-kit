@@ -1,6 +1,7 @@
 ---
 name: one-camera-views
-description: "How the single camera works in sprite-stack-kit: the projection formula with zoom, persp and tilt, the overhead, chase and cockpit poses, mixing poses by shares so a view change never cuts, putting the eye inside the craft, banking the picture by turning a larger sheet, keeping the camera clear of hills and clouds, and turning pointer positions into steering. Use when changing how the camera follows or frames the craft, adding a view (isometric, side, map, orbit), fixing a jump or spin during a view change, changing how the cockpit view looks out or banks, or fixing steering that goes the wrong way in one view."
+description: "The kit's one camera formula: overhead, chase and cockpit views, blends between them, banking the picture, and pointer steering per view. Use when adding or tuning a view, or when a view jumps, clips or steers the wrong way."
+license: MIT
 ---
 
 # The camera

@@ -1,6 +1,7 @@
 ---
 name: stacked-terrain
-description: "How the world is built and drawn in sprite-stack-kit: the wrapping height map and material map, procedural islands from seeded tileable noise, clouds as a second map, the near-to-far column sweep, shadows, stepped fog and the banded sky. Use when changing the landscape (new biome, materials, buildings, roads, rivers, trees), changing world size or seed handling, adding weather or time of day, fixing gaps, shimmer or missing ground in the distance, or improving terrain drawing speed."
+description: "Builds and draws the kit's land, water, clouds, fog and sky from a height map. Use when changing the world, adding a biome, buildings or time of day, or fixing ground, horizon or fog artifacts. Not for camera angles."
+license: MIT
 ---
 
 # The world
