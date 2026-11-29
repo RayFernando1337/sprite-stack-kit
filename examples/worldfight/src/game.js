@@ -927,20 +927,22 @@ export function createGame(options = {}) {
         blips = 1
       }
       if (city) {
-        for (let n = 0; n < fight.pilots.length; n++) {
-          const pilot = fight.pilots[n]
-          if (pilot.state !== 1) continue
-          gauges.blips[blips * 3] = pilot.x
-          gauges.blips[blips * 3 + 1] = pilot.y
-          gauges.blips[blips * 3 + 2] = pilot.attacking ? 2 : 1
-          blips++
-        }
+        // Their missiles first and the enemies after, because the radar draws them in this
+        // order: a missile leaves from the enemy that fired it, and must not hide it.
         for (let n = 0; n < fight.inbound.length; n++) {
           const missile = fight.inbound[n]
           if (!missile.on) continue
           gauges.blips[blips * 3] = missile.x
           gauges.blips[blips * 3 + 1] = missile.y
           gauges.blips[blips * 3 + 2] = 3
+          blips++
+        }
+        for (let n = 0; n < fight.pilots.length; n++) {
+          const pilot = fight.pilots[n]
+          if (pilot.state !== 1) continue
+          gauges.blips[blips * 3] = pilot.x
+          gauges.blips[blips * 3 + 1] = pilot.y
+          gauges.blips[blips * 3 + 2] = pilot.attacking ? 2 : 1
           blips++
         }
       }

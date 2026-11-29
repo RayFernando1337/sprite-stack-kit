@@ -25,6 +25,20 @@ export const events = {
     game.press()
     game.release()
     notes.held = false
+    notes.clicked = true
+  },
+  // A roll that has finished leaves the game in a state that looks like a fresh one, so the
+  // walk would never go on to click a second time. This step does: it rolls, flies until the
+  // roll is over, and clicks again.
+  'you roll, and click again once it is over': (game, notes) => {
+    game.press()
+    game.release()
+    for (let n = 0; n < 120 && game.craft.spin >= 0; n++) game.update(1 / start.framesPerSecond)
+    notes.levelWas = game.craft.spin < 0
+    game.press()
+    game.release()
+    notes.held = false
+    notes.clicked = true
   },
   'you hold the button down': (game, notes) => {
     game.press()
@@ -62,6 +76,12 @@ export function state(game, notes) {
     thrusters: game.boost > 0.5 ? 'open' : 'closed',
     stack: apart === !!notes.apart ? (apart ? 'apart' : 'solid') : apart ? 'closing' : 'opening',
   }
+}
+
+/** Runs before every step, so a rule can compare the game with how it was. */
+export function before(game, notes) {
+  notes.clicked = false
+  notes.levelWas = game.craft.spin < 0
 }
 
 /** For the chart: a coarser name, so the picture stays small enough to read. */
@@ -122,6 +142,11 @@ export const rules = [
       if (s.view === 'cockpit') return outline === 0 ? '' : `${outline} pixels of the craft's outline show in the cockpit`
       return outline > 8 ? '' : `only ${outline} pixels of the craft's outline show`
     },
+  },
+  {
+    // A click during a roll is let go on purpose: the roll that is going on finishes.
+    name: 'a click on a level craft starts a roll, the first time and every time after',
+    check: (game, frame, s, notes) => (notes.clicked && notes.levelWas && s.craft !== 'rolling' ? 'the craft was level and the click did not roll it' : ''),
   },
   {
     name: 'left alone, the camera arrives and a roll finishes',

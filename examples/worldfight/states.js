@@ -6,7 +6,7 @@ import { EMPTY } from './src/framebuffer.js'
 import { groundAt, WORLD_SIZE } from './src/world.js'
 import { placeX, placeY } from './src/atlas.js'
 import { rgb } from './src/framebuffer.js'
-import { VIEWS } from './src/game.js'
+import { VIEWS, TUNING } from './src/game.js'
 
 // the hull bar's two colours, as hud.js draws them
 const HULL_INK = rgb(120, 236, 140)
@@ -77,6 +77,12 @@ export function before(game, notes) {
   notes.gunned = null
   notes.missiled = null
   notes.fired = null
+  notes.stray = 0 // rounds fired in a frame that began and ended with no fight
+  notes.again = null
+  // when the change of level going on began; one that began by itself, by flying out of the
+  // side of a map, is counted from now
+  if (game.shift === 'none') notes.changeFrom = undefined
+  else notes.changeFrom ??= game.time
 }
 
 export const events = {
@@ -85,6 +91,22 @@ export const events = {
     notes.clicked = true
     game.press()
     game.release()
+  },
+  // A roll that has finished leaves the game in a state that looks like the one before it, so
+  // the walk would never go on to click a second time. This step does: it rolls, flies until
+  // the roll and the short rest after it are over, and clicks again.
+  'you roll, and click again once it is over': (game, notes) => {
+    const rolls = game.heard.roll
+    game.press()
+    game.release()
+    const first = game.heard.roll > rolls
+    for (let n = 0; n < 100 && game.craft.spin >= 0; n++) game.update(STEP)
+    // the rest, and a frame more: added up in steps of a frame, it can end a hair late
+    for (let t = 0; t < TUNING.rollRest + STEP; t += STEP) game.update(STEP)
+    const level = game.craft.spin < 0
+    game.press()
+    game.release()
+    notes.again = { first, level, rolled: game.craft.spin >= 0 }
   },
   // Really flown, with the keys and the thrusters, until the ship is over the place.
   'you fly to the marked place': (game) => {
@@ -100,25 +122,49 @@ export const events = {
     }
     game.setKeys(0, 0, false)
   },
-  'you press DOWN': (game) => game.descend(),
-  'you press UP': (game) => game.ascend(),
+  // Really flown, with the keys, until the ship has turned right round once. From above that
+  // turns the picture upside down, because the camera makes only half of every turn.
+  'you fly a full circle': (game) => {
+    if (game.shift !== 'none') return
+    const yaw = game.craft.yaw
+    for (let n = 0; n < 200 && Math.abs(game.craft.yaw - yaw) < Math.PI * 2; n++) {
+      game.setKeys(1, 0, false)
+      game.update(STEP)
+    }
+    game.setKeys(0, 0, false)
+  },
+  'you press DOWN': (game, notes) => {
+    if (game.descend()) notes.changeFrom = game.time
+  },
+  'you press UP': (game, notes) => {
+    if (game.ascend()) notes.changeFrom = game.time
+  },
   // The button held for most of a second, and the missile button pressed with it.
+  // The rounds are counted frame by frame: a fight can begin part-way through the hold, as the
+  // plane finishes unfolding, and from then on the guns fire.
   'you hold the button down and press the missile button': (game, notes) => {
     notes.held = true
     game.press()
     notes.launched = game.missile ? game.missile() === true : false
-    for (let n = 0; n < 14; n++) game.update(STEP)
+    for (let n = 0; n < 14; n++) {
+      const could = fighting(game)
+      const rounds = game.fight?.rounds ?? 0
+      game.update(STEP)
+      if (!could && !fighting(game)) notes.stray += (game.fight?.rounds ?? 0) - rounds
+    }
     game.release()
   },
   // The ship's own cannon, held on an enemy that is kept in front of it.
   'your cannon is held on an enemy': (game, notes) => {
     const foe = game.fight?.pilots.find((pilot) => pilot.hull > 0)
     if (!foe || !fighting(game) || !game.setTrigger) return
-    const gunned = { least: 99, most: 0, left: 0 }
+    const gunned = { least: 99, most: 0, left: 0, missiles: false }
     game.setTrigger(true)
     for (let n = 0; n < 60 && foe.hull > 0 && game.fight.outcome === 'playing'; n++) {
       hold(game, foe, 90)
       const was = foe.hull
+      // the ship's own missiles, such as the volley that answers a missile thrown off, can hit too
+      if (game.fight.missiles.some((missile) => missile.on)) gunned.missiles = true
       game.update(STEP)
       if (foe.hull < was) {
         gunned.least = Math.min(gunned.least, was - foe.hull)
@@ -134,7 +180,8 @@ export const events = {
     const fight = game.fight
     const foe = fight?.pilots.find((pilot) => pilot.hull > 0)
     if (!foe || !fighting(game) || !game.missile) return
-    const missiled = { left: 0, away: false }
+    // the ship's own missiles already in the air, such as a volley, can take the enemy first
+    const missiled = { left: 0, away: false, others: fight.missiles.some((missile) => missile.on) }
     // The lock goes to whichever enemy is best in the sights, which may be another one that
     // happens to be there: that one is then the one to follow.
     let target = foe
@@ -149,13 +196,21 @@ export const events = {
     missiled.left = target.hull
     notes.missiled = missiled
   },
+  // An enemy fires a missile from wherever it is, and the step ends as it leaves: what
+  // happens next is up to the steps after it.
+  'an enemy fires a missile at you': (game) => {
+    const at = game.fight?.pilots.findIndex((pilot) => pilot.hull > 0) ?? -1
+    if (at >= 0 && fighting(game) && game.fight.enemyLaunch) game.fight.enemyLaunch(at, game.craft)
+  },
   // An enemy's round right behind the ship, and then an enemy's missile from close behind.
   'their fire reaches you': (game, notes) => {
     const fight = game.fight
     const at = fight?.pilots.findIndex((pilot) => pilot.hull > 0) ?? -1
     if (at < 0 || !fighting(game) || !fight.enemyLaunch) return
     const { craft } = game
-    const fired = { spinAtShot: craft.spin, graceAtShot: fight.hurt, shotTook: 0, spinAtEnd: -1, missileTook: 0, thrown: 0, flew: false, slowAfter: 0, shakeAfter: 0 }
+    // another missile of theirs already on its way can be thrown off, or hit, in the same wait
+    const alone = !fight.inbound.some((missile) => missile.on && !missile.lost)
+    const fired = { alone, spinAtShot: craft.spin, graceAtShot: fight.hurt, shotTook: 0, spinAtEnd: -1, missileTook: 0, thrown: 0, flew: false, slowAfter: 0, shakeAfter: 0 }
     const east = Math.sin(craft.yaw)
     const south = -Math.cos(craft.yaw)
     fight.shoot(craft.x - east * 4, craft.y - south * 4, craft.z, east * 300, south * 300, 0, 1)
@@ -189,25 +244,41 @@ export const waits = {
 }
 
 export function state(game, notes) {
+  // Away from a fight the hull, the enemies and how the fight went decide nothing: the next
+  // time the ship comes down into the city, a new fight starts from the beginning. Once a fight
+  // is over, its hull and its enemies decide nothing either: a click starts a new one.
+  const inFight = game.level === 2 && game.shift !== 'up'
+  const counting = inFight && game.fight?.outcome === 'playing'
   return {
     level: LEVEL[game.level],
-    change: game.shift === 'none' ? 'steady' : `going ${game.shift}`,
+    // On the way down the ship swaps maps half-way, turns into a plane and meets the fight,
+    // so the walk has to be able to stop at any point on the way: how far it has got, in
+    // half seconds. Nothing starts on the way up.
+    change: game.shift === 'none' ? 'steady' : game.shift === 'up' ? 'going up' : `going down, ${Math.floor((game.time - (notes.changeFrom ?? game.time)) / 0.5) / 2} s in`,
     place: overPlace(game) ? 'over the marked place' : 'elsewhere',
     view: game.view,
     camera: game.chaseAmount === (game.view === 'chase' ? 1 : 0) && (game.cockpitAmount ?? 0) === (game.view === 'cockpit' ? 1 : 0) ? 'arrived' : 'moving',
     ship: game.craft.spin >= 0 ? 'rolling' : 'level',
-    shape: game.form ?? 'one shape',
+    // From above the camera makes only half of every turn, so after a whole turn the ship flies
+    // down the picture, and what is drawn ahead of it, such as the gunsight, is low in the
+    // picture. The ship keeps it on the way down into the city, and the walk judges the way
+    // down. In a fight it is left out, as it would copy every state of the fight, and on the
+    // way up, where nothing can be done until the ship arrives.
+    facing: game.view !== 'top' || inFight || game.shift === 'up' ? 'ahead' : Math.cos(game.craft.yaw - game.camera.heading) >= 0 ? 'up the picture' : 'down the picture',
+    // half-way through a change the ship takes its new shape: from then on a hold is soon the trigger
+    shape: game.form !== 'changing' ? game.form ?? 'one shape' : `changing, nearer a ${game.model === game.models.plane ? 'plane' : 'rocket'}`,
     // Exact numbers, not groups: two games with different hulls go different ways, and the
     // walk only goes on from one game in each state.
-    hull: `${game.fight?.hull ?? 0} hull`,
-    enemies: `${game.fight?.enemiesLeft ?? 0} enemies`,
+    hull: counting ? `${game.fight.hull} hull` : 'not counted',
+    enemies: counting ? `${game.fight.enemiesLeft} enemies` : 'not counted',
+    // a missile on its way decides what comes next: it hits, or a roll throws it off
     // a fight that is over offers a new one only once its end has played out, and a click then means something else
-    fight: `${game.fight?.outcome ?? 'playing'}${game.canRestart ? ', and a new fight is on offer' : ''}`,
+    fight: inFight ? `${game.fight?.outcome ?? 'playing'}${game.canRestart ? ', and a new fight is on offer' : ''}` : 'no fight',
   }
 }
 export function label(name) {
   const [level, change] = name.split(' · ')
-  return change === 'steady' ? level : `${change} from the ${level}`
+  return change === 'steady' ? level : `${change.replace(/,.*/, '')} from the ${level}`
 }
 
 const count = (frame, colour) => {
@@ -278,9 +349,10 @@ export const rules = [
   {
     name: 'left alone, the ship is a fighter plane in the city and a rocket everywhere else',
     after: 'everything settles',
-    check: (game, frame, s) => {
+    check: (game, frame, s, notes) => {
       if (!game.form) return 'the ship has only one shape'
-      if (s.change !== 'steady') return ''
+      // a change that began by itself during the wait, by flying out of the side of a map, may still be going
+      if (s.change !== 'steady' || (notes.shiftWas === 'none' && game.level !== notes.levelWas)) return ''
       const want = game.level === 2 ? 'plane' : 'rocket'
       return game.form === want ? '' : `over the ${LEVEL[game.level]} it is ${game.form === 'changing' ? 'still changing' : `a ${game.form}`}`
     },
@@ -413,7 +485,7 @@ export const rules = [
         if (notes.rollingWas || s.ship === 'rolling') return ''
         return rounds >= 4 ? '' : `${rounds} rounds left the guns in most of a second`
       }
-      if (rounds > 0 && !notes.couldFight) return `${rounds} rounds were fired with no fight to fire them in`
+      if (notes.stray > 0) return `${notes.stray} rounds were fired with no fight to fire them in`
       if (notes.levelWas !== 2 && game.level !== 2 && game.boost < 0.6) return `away from the city the thrusters are only ${game.boost.toFixed(2)} open`
       return ''
     },
@@ -433,9 +505,10 @@ export const rules = [
       if (!game.setTrigger) return 'the game has no cannon to hold down'
       const gunned = notes.gunned
       if (!gunned || game.fight.round !== notes.roundWas || game.fight.outcome === 'lost') return ''
-      if (gunned.least !== 1 || gunned.most > 2) return gunned.least === 99 ? 'no round reached the enemy in three seconds' : `one frame took ${gunned.most} from its hull`
+      // a missile of the ship's own that hit on the way takes more than a round does, and may take another enemy
+      if (!gunned.missiles && (gunned.least !== 1 || gunned.most > 2)) return gunned.least === 99 ? 'no round reached the enemy in three seconds' : `one frame took ${gunned.most} from its hull`
       if (gunned.left > 0) return `after three seconds of fire the enemy still has ${gunned.left} hull`
-      if (game.fight.enemiesLeft !== notes.leftWas - 1) return `${notes.leftWas} enemies were left, and now ${game.fight.enemiesLeft} are`
+      if (!gunned.missiles && game.fight.enemiesLeft !== notes.leftWas - 1) return `${notes.leftWas} enemies were left, and now ${game.fight.enemiesLeft} are`
       return game.fight.score > notes.scoreWas ? '' : 'the enemy went down and the score stayed the same'
     },
   },
@@ -445,9 +518,9 @@ export const rules = [
       if (!game.missile) return 'the ship has no missiles'
       const missiled = notes.missiled
       if (!missiled || game.fight.round !== notes.roundWas || game.fight.outcome === 'lost') return ''
-      if (!missiled.away) return 'in eight seconds with the enemy in the sights, no missile left'
+      if (!missiled.away) return missiled.left > 0 ? 'in eight seconds with the enemy in the sights, no missile left' : '' // something else shot it down first
       if (missiled.left > 0) return `the missile left and the enemy still has ${missiled.left} hull`
-      return game.fight.enemiesLeft === notes.leftWas - 1 ? '' : `${notes.leftWas} enemies were left, and now ${game.fight.enemiesLeft} are`
+      return missiled.others || game.fight.enemiesLeft === notes.leftWas - 1 ? '' : `${notes.leftWas} enemies were left, and now ${game.fight.enemiesLeft} are`
     },
   },
   {
@@ -466,7 +539,7 @@ export const rules = [
     check: (game, frame, s, notes) => {
       if (!game.fight?.enemyLaunch) return 'the enemies have nothing to fire'
       const fired = notes.fired
-      if (!fired || !fired.flew) return ''
+      if (!fired || !fired.flew || !fired.alone) return ''
       // the spin a frame before it arrived, so the roll was a little further on when it did
       const spin = fired.spinAtEnd
       const turned = spin >= 0 ? spin + STEP / 0.75 : -1
@@ -494,6 +567,16 @@ export const rules = [
       }
       if (flying(game) > fight.waveSize) return `${flying(game)} enemies are flying in a wave of ${fight.waveSize}`
       return fight.round !== notes.roundWas || fight.wave >= notes.waveWas ? '' : `the wave went back from ${notes.waveWas + 1} to ${fight.wave + 1}`
+    },
+  },
+  {
+    // A click during a roll, or in the short rest after one, is let go on purpose. So is one
+    // that starts a new fight, or one from a plane that has been shot down.
+    name: 'once a roll and the rest after it are over, a click on a level ship starts another roll, every time',
+    check: (game, frame, s, notes) => {
+      const again = notes.again
+      if (!again || !again.first || !again.level || game.fight?.outcome === 'lost' || game.canRestart) return ''
+      return again.rolled ? '' : 'the ship had rolled once, was level and rested, and the next click did not roll it'
     },
   },
   {

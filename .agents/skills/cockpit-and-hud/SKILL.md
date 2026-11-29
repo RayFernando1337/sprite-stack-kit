@@ -88,6 +88,8 @@ dot(fb, x0 + midX + Math.round(right / MAP_REACH), y0 + midY - Math.round(ahead 
 
 Offsets on a wrapping map should take the short way round: `dx -= WORLD_SIZE * Math.round(dx / WORLD_SIZE)`.
 
+Dots drawn later cover dots drawn earlier, and things far away all sit on the same spot at the screen's edge. So draw the thing the player must never lose last. In Worldfight a missile leaves from the enemy that fired it, so the missiles go first and the enemies after them.
+
 ## The head-up display
 
 `drawHud()` draws marks that line up with the world behind the glass.
@@ -128,7 +130,7 @@ The font has the digits and the letters `A D E G H L N P S T W`. To add a letter
 
 ## A display outside the cockpit
 
-A score, a health bar or a crosshair that shows in every view is the same thing with no layers. Write a small file with a `draw(fb, values)` function that uses `paint.js`, and call it last in `render()`, after the cockpit. Keep it small and in a corner. Long text, menus and buttons are easier to read as page elements over the canvas: see `software-framebuffer`.
+A score, a health bar or a crosshair that shows in every view is the same thing with no layers. Write a small file with a `draw(fb, values)` function that uses `paint.js`, and call it last in `render()`, after the cockpit. Keep it small and in a corner. A crosshair goes on after any words or warnings too, so that none of them can hide it. Long text, menus and buttons are easier to read as page elements over the canvas: see `software-framebuffer`.
 
 A game with a fight wants both. Hull and score show in every view. The cockpit adds what only it can: enemies on the radar, a box round the target on the glass, a lamp for a warning. The `combat-and-juice` skill says what a fight needs to show.
 

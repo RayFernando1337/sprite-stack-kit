@@ -117,6 +117,16 @@ export function drawHud(fb, cam, world, hud) {
       } else banner(fb, fb.width >> 1, y, word, hud.noteId === 5 || hud.noteId === 6 ? HULL_INK : BEAM_HOT, size)
     }
   }
+  // The gunsight: a small cross where the guns point. It goes on last, so that no word or
+  // warning ever hides it. In the cockpit it is a ring on the glass instead.
+  if (hud.city && hud.sightOn && hud.seat < 0.5 && place(cam, hud, hud.sightX, hud.sightY, hud.sightZ)) {
+    const x = Math.round(cam.sx)
+    const y = Math.round(cam.sy)
+    line(fb, x - 4, y, x - 2, y, SIGHT)
+    line(fb, x + 2, y, x + 4, y, SIGHT)
+    line(fb, x, y - 4, x, y - 2, SIGHT)
+    line(fb, x, y + 2, x, y + 4, SIGHT)
+  }
 }
 
 function drawDoor(fb, cam, world, hud) {
@@ -199,16 +209,6 @@ function drawFight(fb, cam, hud) {
   for (let n = 0; n < FIGHT.rails; n++) box(fb, 30 + n * 4, 34, 3, 5, n < fight.rails ? RAIL : RAIL_EMPTY)
 
   if (playing) {
-    // the gunsight: a small cross where the guns point. In the cockpit it is a ring on the glass.
-    if (hud.sightOn && hud.seat < 0.5 && place(cam, hud, hud.sightX, hud.sightY, hud.sightZ)) {
-      const x = Math.round(cam.sx)
-      const y = Math.round(cam.sy)
-      line(fb, x - 4, y, x - 2, y, SIGHT)
-      line(fb, x + 2, y, x + 4, y, SIGHT)
-      line(fb, x, y - 4, x, y - 2, SIGHT)
-      line(fb, x, y + 2, x, y + 4, SIGHT)
-    }
-
     // a box that closes on the enemy in the sights, and turns red when the missile has it
     if (fight.lockOn >= 0) {
       const pilot = fight.pilots[fight.lockOn]
