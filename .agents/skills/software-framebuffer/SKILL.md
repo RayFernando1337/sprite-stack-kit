@@ -96,7 +96,7 @@ Most run after everything is drawn, as a loop over `fb.color`. The `combat-and-j
 
 - **Flash:** `mix` every pixel toward white by an amount that decays.
 - **Vignette:** precompute a per-pixel darkening table in `resize`, then apply it with `tint` logic.
-- **Screen shake and glow:** the `combat-and-juice` skill has both, in its `feedback.md`. Shake moves `cam.cx` and `cam.cy`, never the canvas.
+- **Screen shake and glow:** the `combat-and-juice` skill has both. Shake moves `cam.cx` and `cam.cy`, never the canvas.
 
 ## Mistakes to avoid
 

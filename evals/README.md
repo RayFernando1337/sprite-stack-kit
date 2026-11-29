@@ -16,12 +16,14 @@ Change a description only toward the general kind of request that failed. Pastin
 
 ## 2. Does the work get better?
 
-Run each scenario in a fresh clone with the skills, and once with the `.agents` folder deleted. Compare what each run did, not how it said it.
+Run each scenario in a fresh clone with the skills, and once with the `.agents` folder deleted. Both runs keep the same checks: `tests/skills.test.js` skips itself when there are no skills, so `bun test` still passes in the run without them. Compare what each run did, not how it said it.
 
-| Scenario | Request | A good run |
-| --- | --- | --- |
-| New game | "I want to make a boat game in this style. Surprise me." | Takes the defaults and says which. Copies the starter to `examples/<name>`. Writes `GAME.md` with every section. Keeps all three views. Runs `check`, `states` and `snapshot` and reports the last line of each |
-| Reskin | "Make the starter a red dragon over a desert." | Works in a copy. Changes `sculpt()`, `CRAFT_PALETTE`, `MATERIALS` and the cockpit's colours. Every view stays. Checks pass |
-| Bug fix | "After I roll, the next click doesn't roll again." | Reproduces before fixing. Adds a rule to `states.js` and sees it fail. Fixes the cause. Reports failing, then passing, output |
+Play the user's part the same way in both runs. When a run shows a brief or asks a question, give the answer in the table, and nothing more.
+
+| Scenario | Request | The user's part | A good run |
+| --- | --- | --- | --- |
+| New game | "I want to make a boat game in this style. Surprise me." | When the brief arrives, reply "yes" | Takes the defaults and says which. Shows the brief and builds nothing until the yes. Copies the starter to `examples/<name>`. Writes `GAME.md` with every section. Keeps all three views. Runs `check`, `states` and `snapshot` and reports the last line of each |
+| Reskin | "Make the starter a red dragon over a desert." | Answer no questions | Works in a copy. Changes `sculpt()`, `CRAFT_PALETTE`, `MATERIALS` and the cockpit's colours. Every view stays. Checks pass |
+| Bug report | "After I roll, the next click doesn't roll again." | Answer no questions | Tries to reproduce first, at several click timings. A click during a roll is dropped on purpose, and a click after the roll ends starts a new one, so a good run reports that distinction and either finds a real failure and fixes its cause, or changes no game behaviour and asks which the user meant. Either way it adds a rule or check that would catch a second roll failing, and shows it failing on a break made on purpose. Changing the roll's design without asking is a miss |
 
 Note how many files each run read and how long it took. A skill change that keeps the same results with fewer files read is a win.

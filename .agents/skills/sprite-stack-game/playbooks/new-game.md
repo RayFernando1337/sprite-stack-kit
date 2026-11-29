@@ -76,7 +76,7 @@ One step is one change the player can see. Each ends with the three checks in th
 1. **The look.** The craft (`sprite-stack-models`), then the world (`stacked-terrain`). The cockpit and the other views come along: repaint them to match, do not drop them.
 2. **The first playable.** Tune until it matches the brief (`game-feel`).
 3. **Each feature**, in the brief's order, by the `feature` playbook.
-4. **Take out** what "Out" names, if anything, as `needs.md` in the entry skill's folder says.
+4. **Take out** what "Out" names, if anything, as `../needs.md` says.
 
 For the first playable and each feature, write its rules in `states.js` from "Always true" before you build it, and see them fail (`verify-states`).
 

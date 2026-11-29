@@ -130,4 +130,4 @@ Use a box in world pixels: `|dx| < r`, `|dy| < r`, `|dz| < 0.8 × r`.
 
 His page maps: hold the right mouse button for the cannon, M for a missile, the click and hold of the left button unchanged (roll and thrusters). A game controller and on-screen buttons call the same functions.
 
-Kit: add `setFire(held)` and `missile()` to the game and map them in `main.js`. The starter already stops the right-click menu. For touch, add GUN and MISSILE as page buttons, as VIEW is. Keep click for roll and hold for thrusters: `needs.md` in the entry skill lists what the checks expect.
+Kit: add `setFire(held)` and `missile()` to the game and map them in `main.js`. The starter already stops the right-click menu. For touch, add GUN and MISSILE as page buttons, as VIEW is. Keep click for roll and hold for thrusters: `../sprite-stack-game/needs.md` lists what the checks expect.
