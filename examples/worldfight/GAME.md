@@ -71,6 +71,7 @@ Flying over the world and dropping from world to country to city, and back up, f
 - Holding the button fires a stream of rounds as a plane in a fight, and opens the thrusters anywhere else. A missile only leaves its rail in a fight.
 - The cannon, held on an enemy, takes one from its hull with every round, shoots it down and scores. A missile let go with a lock follows its enemy and shoots it down.
 - An enemy round that reaches the ship takes one from the hull, unless the ship is rolling.
+- Once a roll and the short rest after it are over, a click on a level ship starts another roll, every time.
 - An enemy missile that arrives early in a roll is thrown off and time slows. One that arrives on a level ship takes hull and shakes the picture.
 - During a fight the score never goes down. The best score never goes down at all. Hull strength never goes up during a fight, and never below zero.
 - With no hull left the game is lost; with no enemies left it is won; never both.

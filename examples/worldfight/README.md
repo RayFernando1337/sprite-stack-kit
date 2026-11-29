@@ -51,7 +51,7 @@ To add a place, add a line to `maps.js`, run the tool, and add a level to `LEVEL
 | --- | --- |
 | `GAME.md` | The brief: what the game is, what must always be true, what is left for later |
 | `maps.js` | The places the maps tool makes maps of |
-| `states.js` | The state map: 34 rules, checked in every state by `bun run states --game examples/worldfight` |
+| `states.js` | The state map: 35 rules, checked in every state by `bun run states --game examples/worldfight` |
 | `playtest.js` | Three scripted pilots that fly whole fights and print how they went: `bun examples/worldfight/playtest.js` |
 | `src/atlas.js` | Unpacks a map; turns longitude and latitude into map pixels |
 | `src/world.js` | Rebuilds the three maps; the materials and their colours |
