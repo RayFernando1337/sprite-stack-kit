@@ -1,6 +1,6 @@
 ---
 name: verify-states
-description: "Writes a game's states.js map and runs bun run states to try every order of player steps and report the shortest path to a broken rule. Use for any feature with states or modes, or a bug that needs a certain order of actions."
+description: "Writes a game's states.js map and runs bun run states to try every order of player steps and report the shortest path to a broken rule. Use for any feature with states or modes, a bug that needs a certain order of actions, or before saying a feature is done."
 license: MIT
 ---
 
@@ -77,7 +77,7 @@ every state the map can reach was visited
 
 1. Replay the listed steps by hand, or in a snapshot, and see it.
 2. Decide which is wrong: the game, or the rule. A rule that was never true is fixed in the open, with a reason.
-3. Fix the game where it first goes wrong.
+3. Fix the game where it first goes wrong, by the check rules in the `sprite-stack-game` skill: no special case for the one path the walk found.
 4. Run the walk again.
 
 ## Keep the map small

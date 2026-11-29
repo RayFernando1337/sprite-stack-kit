@@ -1,6 +1,6 @@
 ---
 name: study-the-reference
-description: "Downloads and reads Dash's original fighter game to learn from it without copying it. Use before designing a new game, when asked how the original works, or when a game feels less fun than it. Not for building the feature itself (use the skill for that part of the code)."
+description: "Downloads and reads Dash's original fighter game, from its Forge share link, to learn from it without copying it. Use before designing a new game, when asked how the original works, or when a game feels less fun than it. Not for building the feature itself (use the skill for that part of the code)."
 license: MIT
 ---
 

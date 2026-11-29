@@ -6,17 +6,17 @@ The checks in `scripts/` and `tests/` prove the game. These prove the skills: th
 
 ## 1. Does the right skill load?
 
-`triggers.json` holds 20 requests. Each names the skill that should load, or `none`. Five of the `none` requests are near misses that share words with the kit (3D, pixel art, Bun, a README) but are not kit work.
+`triggers.json` holds 20 requests. Each lists the answers that count: a skill, or `none` for a request that is not kit work. The entry skill counts for any kit request, because AGENTS.md says to start there; where a specialist skill fits too, it counts as well. Four of the five `none` requests share words with the kit (3D, a README, Bun, pixel art). The React one shares none.
 
 1. Start a fresh session in a fresh clone, so nothing from an earlier session helps.
 2. Give the agent only the skill names and descriptions, then each request, and ask which skill it would load, or none.
-3. Run each request three times. A request passes when the right answer comes back at least twice.
+3. Run each request three times. A request passes when an answer in its `accept` list comes back at least twice.
 
 Change a description only toward the general kind of request that failed. Pasting a failed request's words into a description fits the test and not real users.
 
 ## 2. Does the work get better?
 
-Run each scenario in a fresh clone with the skills, and once with the `.agents` folder deleted. Both runs keep the same checks: `tests/skills.test.js` skips itself when there are no skills, so `bun test` still passes in the run without them. Compare what each run did, not how it said it.
+Run each scenario in a fresh clone with the skills, and once with the `.agents` folder deleted. In that second run AGENTS.md still points at the missing entry skill; that is on purpose, since it shows what an agent does when the pointer leads nowhere. Both runs keep the same checks: `tests/skills.test.js` skips itself when there are no skills, so `bun test` still passes in the run without them. Compare what each run did, not how it said it.
 
 Play the user's part the same way in both runs. When a run shows a brief or asks a question, give the answer in the table, and nothing more.
 

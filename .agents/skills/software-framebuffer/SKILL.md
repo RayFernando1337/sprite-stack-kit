@@ -1,6 +1,6 @@
 ---
 name: software-framebuffer
-description: "The kit's one low-resolution picture: color and depth buffers, frame order, dithered fades, scaling to the page, and page buttons over the canvas. Use when changing how a frame is built or shown, fixing blurry pixels, or adding a whole-picture effect."
+description: "The kit's one low-resolution picture: color and depth buffers, frame order, dithered fades, scaling to the page, resize and high-DPI screens, and page buttons and menus over the canvas. Use when changing how a frame is built or shown, fixing blurry pixels, or adding a whole-picture effect."
 license: MIT
 ---
 

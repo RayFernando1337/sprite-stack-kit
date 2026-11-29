@@ -1,6 +1,6 @@
 ---
 name: stacked-terrain
-description: "Builds and draws the kit's land, water, clouds, fog and sky from a height map. Use when changing the world, adding a biome, buildings or time of day, or fixing ground, horizon or fog artifacts. Not for camera angles."
+description: "Builds and draws the kit's land, water, clouds, fog and sky from a height map. Use when changing the world, its size or seed, adding a biome, buildings or time of day, fixing ground, horizon or fog artifacts, or speeding up terrain drawing. Not for camera angles."
 license: MIT
 ---
 

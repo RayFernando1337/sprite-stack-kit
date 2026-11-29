@@ -1,6 +1,6 @@
 ---
 name: sprite-stack-game
-description: "Entry point for making or changing a sprite-stack-kit game, pixel art that looks 3D with no 3D engine. Finds the kit's tools, picks a playbook (new game, feature, reskin, bug fix, learn) and names the skill for each file. Use for a game like the pixel fighter jet, sprite stacking, 'no 3D engine', or any change to a kit game."
+description: "Entry point for making or changing a sprite-stack-kit game, pixel art that looks 3D with no 3D engine. Finds the kit's tools, picks a playbook (new game, feature, reskin, bug fix, learn) and names the skill for each file. Use for a game like the pixel fighter jet, sprite stacking, 'no 3D engine', how the technique works, or any change to a kit game."
 license: MIT
 compatibility: Needs Bun and git. Clones the kit from GitHub when the skills are installed on their own.
 ---

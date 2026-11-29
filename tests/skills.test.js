@@ -40,26 +40,30 @@ function files(dir) {
   })
 }
 
+// Parsed as YAML, the way an agent's harness reads it, so a value it would reject fails here.
+// \r?\n: a Windows checkout may turn line endings into CRLF.
 function frontmatter(text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---\n/)
-  if (!match) return null
-  const fields = {}
-  for (const line of match[1].split('\n')) {
-    const at = line.indexOf(':')
-    if (at > 0) fields[line.slice(0, at).trim()] = line.slice(at + 1).trim().replace(/^"(.*)"$/, '$1')
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
+  if (!match) return { error: 'no frontmatter between --- lines' }
+  try {
+    const fields = Bun.YAML.parse(match[1])
+    return fields && typeof fields === 'object' ? fields : { error: 'frontmatter is not a set of fields' }
+  } catch (error) {
+    return { error: `frontmatter is not valid YAML: ${error.message}` }
   }
-  return fields
 }
 
 const all = skills.map((name) => {
   const path = join(ROOT, name, 'SKILL.md')
   const text = existsSync(path) ? readFileSync(path, 'utf8') : ''
-  return { name, path, text, fields: frontmatter(text) ?? {} }
+  return { name, path, text, fields: frontmatter(text) }
 })
+const playbooks = present ? readdirSync(join(ROOT, 'sprite-stack-game', 'playbooks')).map((file) => file.replace(/\.md$/, '')) : []
 
 check('every skill folder has a SKILL.md whose name matches the folder', () => {
   for (const skill of all) {
     expect(skill.text.length, `${skill.name} has no SKILL.md`).toBeGreaterThan(0)
+    expect(skill.fields.error, `${skill.name}: ${skill.fields.error}`).toBeUndefined()
     expect(skill.fields.name, `${skill.name}: name in the frontmatter`).toBe(skill.name)
     expect(skill.fields.license, `${skill.name}: license`).toBeTruthy()
   }
@@ -100,14 +104,25 @@ check('skills name other skills and files that exist, without a hardcoded instal
   for (const path of files(ROOT)) {
     const text = readFileSync(path, 'utf8')
     expect(text.includes('.agents/skills'), `${path} hardcodes .agents/skills, which moves when the skills are installed`).toBe(false)
-    for (const [, name] of text.matchAll(/`([a-z0-9-]+)` skill/g)) {
-      expect(skills.includes(name), `${path} names a skill that does not exist: ${name}`).toBe(true)
+    // In these skills a hyphenated name in backticks is always a skill or a playbook.
+    for (const [, name] of text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+)`/g)) {
+      expect(skills.includes(name) || playbooks.includes(name), `${path} names a skill or playbook that does not exist: ${name}`).toBe(true)
+    }
+    // The first column of a Skill or Playbook table names one, hyphen or not.
+    let column = null
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.startsWith('|')) { column = null; continue }
+      const first = line.split('|')[1].trim()
+      if (column === null) { column = first === 'Skill' ? skills : first === 'Playbook' ? playbooks : []; continue }
+      const name = first.match(/^`([^`]+)`$/)?.[1]
+      if (column.length && name) expect(column.includes(name), `${path} lists ${name}, which does not exist`).toBe(true)
     }
     for (const [, target] of text.matchAll(/\]\(([^)#:]+\.md)\)/g)) {
       expect(existsSync(resolve(dirname(path), target)), `${path} links to a missing file: ${target}`).toBe(true)
     }
-    for (const [, name] of text.matchAll(/\.\.\/([a-z0-9-]+)\/SKILL\.md/g)) {
-      expect(skills.includes(name), `${path} points at a missing skill: ${name}`).toBe(true)
+    // Resolved from the file that names it, so a path one folder too shallow fails.
+    for (const [target] of text.matchAll(/(?:\.\.\/)+[a-z0-9-]+\/SKILL\.md/g)) {
+      expect(existsSync(resolve(dirname(path), target)), `${path} points at ${target}, which is not there from this file`).toBe(true)
     }
     for (const [, name] of text.matchAll(/`([\w./-]+\.(?:md|mjs|js|json|png))`/g)) {
       if (MADE_LATER.has(name)) continue
