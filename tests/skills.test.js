@@ -45,6 +45,9 @@ function files(dir) {
 function frontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
   if (!match) return { error: 'no frontmatter between --- lines' }
+  // Bun.YAML came in Bun 1.2.21 and the kit runs on Bun 1.0 or later, so older Bun reads the
+  // fields line by line instead, which checks less but never fails a good file.
+  if (!Bun.YAML) return Object.fromEntries(match[1].split(/\r?\n/).filter((line) => line.indexOf(':') > 0).map((line) => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim().replace(/^"(.*)"$/, '$1')]))
   try {
     const fields = Bun.YAML.parse(match[1])
     return fields && typeof fields === 'object' ? fields : { error: 'frontmatter is not a set of fields' }
@@ -104,7 +107,10 @@ check('skills name other skills and files that exist, without a hardcoded instal
   for (const path of files(ROOT)) {
     const text = readFileSync(path, 'utf8')
     expect(text.includes('.agents/skills'), `${path} hardcodes .agents/skills, which moves when the skills are installed`).toBe(false)
-    // In these skills a hyphenated name in backticks is always a skill or a playbook.
+    for (const [, name] of text.matchAll(/`([a-z0-9-]+)` skill/g)) {
+      expect(skills.includes(name), `${path} calls ${name} a skill, and there is no skill by that name`).toBe(true)
+    }
+    // Anywhere else, a hyphenated name in backticks is a skill or a playbook.
     for (const [, name] of text.matchAll(/`([a-z0-9]+(?:-[a-z0-9]+)+)`/g)) {
       expect(skills.includes(name) || playbooks.includes(name), `${path} names a skill or playbook that does not exist: ${name}`).toBe(true)
     }
@@ -124,7 +130,7 @@ check('skills name other skills and files that exist, without a hardcoded instal
     for (const [target] of text.matchAll(/(?:\.\.\/)+[a-z0-9-]+\/SKILL\.md/g)) {
       expect(existsSync(resolve(dirname(path), target)), `${path} points at ${target}, which is not there from this file`).toBe(true)
     }
-    for (const [, name] of text.matchAll(/`([\w./-]+\.(?:md|mjs|js|json|png))`/g)) {
+    for (const [, name] of text.matchAll(/`([\w./-]+\.(?:md|mjs|js|json|png|html))`/g)) {
       if (MADE_LATER.has(name)) continue
       const found = [dirname(path), ...LOOK_IN.map((dir) => join(KIT, dir))].some((dir) => existsSync(resolve(dir, name)))
       expect(found, `${path} names a file that is not there: ${name}`).toBe(true)
