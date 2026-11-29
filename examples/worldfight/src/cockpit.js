@@ -354,15 +354,14 @@ function drawMap(fb, x0, y0, w, h, world, craft, g) {
   // enemy right on top of the craft still shows.
   const big = w >= 40
   for (let n = 0; n < g.blipCount; n++) {
-    let dx = g.blips[n * 3] - craft.x
-    const dy = g.blips[n * 3 + 1] - craft.y
-    if (g.wraps) dx -= WORLD_SIZE * Math.round(dx / WORLD_SIZE)
+    const at = blipAt(g, n, craft, cos, sin, reach, midX, midY, w, h)
+    const px = at >> 10
+    const py = at & 1023
     const kind = g.blips[n * 3 + 2]
-    const px = clamp(midX + Math.round((dx * cos + dy * sin) / reach), 1, w - 2)
-    const py = clamp(midY - Math.round((dx * sin - dy * cos) / reach), 1, h - 2)
     if (kind === 3) {
-      // a missile: a spark that blinks
-      if (((g.time * 10) & 1) === 0) dot(fb, x0 + px, y0 + py, WHITE)
+      // a missile: a spark that blinks. It leaves from the enemy that fired it, so on a small
+      // screen it often lands on that enemy's mark: then it blinks just to the left, and both show.
+      if (((g.time * 10) & 1) === 0) dot(fb, x0 + px - (onEnemy(g, at, craft, cos, sin, reach, midX, midY, w, h) ? 1 : 0), y0 + py, WHITE)
     } else if (kind === 4) {
       dot(fb, x0 + px, y0 + py - 1, AMBER)
       dot(fb, x0 + px - 1, y0 + py, AMBER)
@@ -374,6 +373,28 @@ function drawMap(fb, x0, y0, w, h, world, craft, g) {
       if (kind === 2 && ((g.time * 6) & 1) === 0) dot(fb, x0 + px, y0 + py - 1, WHITE)
     }
   }
+}
+
+/**
+ * Where blip n sits on the radar screen, packed as x × 1024 + y so that nothing is made per
+ * frame. One that is off the screen sits on its edge, in the direction to fly.
+ */
+function blipAt(g, n, craft, cos, sin, reach, midX, midY, w, h) {
+  let dx = g.blips[n * 3] - craft.x
+  const dy = g.blips[n * 3 + 1] - craft.y
+  if (g.wraps) dx -= WORLD_SIZE * Math.round(dx / WORLD_SIZE)
+  const px = clamp(midX + Math.round((dx * cos + dy * sin) / reach), 1, w - 2)
+  const py = clamp(midY - Math.round((dx * sin - dy * cos) / reach), 1, h - 2)
+  return px * 1024 + py
+}
+
+/** Whether an enemy's mark (kind 1 or 2) sits on the radar pixel `at`. */
+function onEnemy(g, at, craft, cos, sin, reach, midX, midY, w, h) {
+  for (let m = 0; m < g.blipCount; m++) {
+    const kind = g.blips[m * 3 + 2]
+    if ((kind === 1 || kind === 2) && blipAt(g, m, craft, cos, sin, reach, midX, midY, w, h) === at) return true
+  }
+  return false
 }
 
 /**

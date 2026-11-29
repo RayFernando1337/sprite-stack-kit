@@ -88,7 +88,7 @@ dot(fb, x0 + midX + Math.round(right / MAP_REACH), y0 + midY - Math.round(ahead 
 
 Offsets on a wrapping map should take the short way round: `dx -= WORLD_SIZE * Math.round(dx / WORLD_SIZE)`.
 
-Dots drawn later cover dots drawn earlier, and things far away all sit on the same spot at the screen's edge. So draw the thing the player must never lose last. In Worldfight a missile leaves from the enemy that fired it, so the missiles go first and the enemies after them.
+Dots drawn later cover dots drawn earlier, and things far away all sit on the same spot at the screen's edge. When two marks the player must both see land on one pixel, move one of them a pixel aside rather than choose which to lose. In Worldfight a missile leaves from the enemy that fired it, so a missile on an enemy's pixel blinks one pixel to its left.
 
 ## The head-up display
 
