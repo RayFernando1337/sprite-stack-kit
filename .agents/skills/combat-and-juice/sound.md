@@ -1,5 +1,7 @@
 # Sound made in code
 
+Contents: The split · The mix (his design) · Starting it · Recipes · Check it.
+
 Dash's game plays recordings. This kit allows no sound files, so every sound here is made with Web Audio by the page. What is his: the shape of the mix, and what the game tells the sound. The recipes are this kit's own. They were written without being heard, so tune them by ear in a browser.
 
 ## The split

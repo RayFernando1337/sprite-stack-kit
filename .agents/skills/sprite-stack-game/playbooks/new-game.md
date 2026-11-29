@@ -1,5 +1,7 @@
 # New game
 
+Contents: 1. Look before you ask · 2. Ask once · 3. Write the brief and get a yes · 4. Build in small steps · 5. Hold it to the fun bar · Report.
+
 You own the build. The user owns what the game is: what they control, the views, the look, what is in and what is out. An answer the user did not give is not a "no". Only the user's own words take something out of the game.
 
 ## 1. Look before you ask
@@ -74,7 +76,7 @@ One step is one change the player can see. Each ends with the three checks in th
 1. **The look.** The craft (`sprite-stack-models`), then the world (`stacked-terrain`). The cockpit and the other views come along: repaint them to match, do not drop them.
 2. **The first playable.** Tune until it matches the brief (`game-feel`).
 3. **Each feature**, in the brief's order, by the `feature` playbook.
-4. **Take out** what "Out" names, if anything, as `needs.md` in the entry skill's folder says.
+4. **Take out** what "Out" names, if anything, as `../needs.md` says.
 
 For the first playable and each feature, write its rules in `states.js` from "Always true" before you build it, and see them fail (`verify-states`).
 

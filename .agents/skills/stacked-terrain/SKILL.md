@@ -1,6 +1,7 @@
 ---
 name: stacked-terrain
-description: "How the world is built and drawn in sprite-stack-kit: the wrapping height map and material map, procedural islands from seeded tileable noise, clouds as a second map, the near-to-far column sweep, shadows, stepped fog and the banded sky. Use when changing the landscape (new biome, materials, buildings, roads, rivers, trees), changing world size or seed handling, adding weather or time of day, fixing gaps, shimmer or missing ground in the distance, or improving terrain drawing speed."
+description: "Builds and draws the kit's land, water, clouds, fog and sky from a height map. Use when changing the world, its size or seed, adding a biome, buildings or time of day, fixing ground, horizon or fog artifacts, or speeding up terrain drawing. Not for camera angles."
+license: MIT
 ---
 
 # The world
@@ -42,7 +43,7 @@ All randomness comes from `makeRng(seed)` and `hash2(x, y)`.
 
 **A new material.** Add a name to `MAT` and a row to `MATERIALS` at the same index. Keep water materials below `WATER_BELOW`. Then assign it in `buildWorld`.
 
-**A new biome.** Change the thresholds in the main loop of `buildWorld`: `rise > 0.8` is snow and `rise > 0.48` is rock. For a desert island, swap the grass colours for sand tones and drop the trees. A world with no sea at all needs more: stop placing the sea level in `buildWorld`, and make the changes under "The sea" in `needs.md`, in the `sprite-stack-game` skill's folder. For an ice world, lower the snow line.
+**A new biome.** Change the thresholds in the main loop of `buildWorld`: `rise > 0.8` is snow and `rise > 0.48` is rock. For a desert island, swap the grass colours for sand tones and drop the trees. A world with no sea at all needs more: stop placing the sea level in `buildWorld`, and make the changes under "The sea" in `../sprite-stack-game/needs.md`. For an ice world, lower the snow line.
 
 **A real place.** `examples/worldfight` builds its maps from real elevation data. `bun run maps` packs each place into a small grid in the source, and the game's `world.js` rebuilds the map from it. Read its README before you write your own.
 

@@ -1,6 +1,7 @@
 ---
 name: combat-and-juice
-description: "What makes a fight in a sprite-stack game fun, and how to build it in sprite-stack-kit: a fast cannon with tracers and spent cases, lock-on and homing missiles, enemies that threaten in ways the player can read, a dodge rewarded with slow motion and a counter-attack, damage, explosions, debris and smoke, shake, flash and glow, clouds that part, wake on the sea, sound made in code, and a tutorial. Has a fun bar to hold a game against and a way to test it with scripted pilots. Use when adding or tuning weapons, enemies, projectiles, damage, explosions, particles, screen effects or sound, when a game works but feels flat or slow, and before calling any game with fighting in it done."
+description: "Builds fun fights in a kit game: cannon, missiles, enemies, dodge and slow motion, explosions, shake, sound made in code, plus a fun bar measured with scripted pilots. Use when adding or tuning combat or effects, or when a game feels flat."
+license: MIT
 ---
 
 # Combat and juice
@@ -71,8 +72,7 @@ If a line does not suit the game, say so in the report. Do not drop it silently.
 - **Feedback only in a bar or a number.** If a hit changes nothing but the hull display, the player does not feel it.
 - **A kill that is over at once.** A pop and a vanished sprite wastes the best moment. Let the wreck fall, burn and hit the ground.
 - **Enemies that all attack together,** or never stop. The player needs gaps to hunt in.
-- **Effects that break the replay.** `Math.random()`, the clock, or anything read from the page. `bun run check` fails on `Math.random(` in any file under `src/`, `sound.js` included.
-- **Effects that allocate.** A list of events, a new object per round, a `filter` over the enemies each frame.
+- **Effects that break the entry skill's rules.** The clock or the page read inside an effect, an event list, a new object per round. `bun run check` fails on `Math.random(` in any file under `src/`, `sound.js` included.
 - **Slowing every timer.** In slow motion the reward window must run on real time, or it stretches to many seconds.
 - **Blended smoke.** His smoke is blended. This kit's is dithered. Do not carry the blend over.
 - **Sound files.** His sounds are recordings. This kit makes its own in code.

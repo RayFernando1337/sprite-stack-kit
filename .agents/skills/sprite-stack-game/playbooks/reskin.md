@@ -10,6 +10,6 @@ The game plays the same and looks new. You own the look once the user has descri
 6. **The motion.** `TUNING` in `game.js`, until it moves like the new craft should (`game-feel`).
 7. Run the three checks in the entry skill. Look at every view at two seeds, and once with `--turn 1`.
 
-If the user wants a part gone, such as the sea or the wings, `needs.md` beside the entry skill lists what to change.
+If the user wants a part gone, such as the sea or the wings, `../needs.md` lists what to change.
 
 **Report:** what changed in the look, the snapshots to open, the last line of each check, and what you could not check.

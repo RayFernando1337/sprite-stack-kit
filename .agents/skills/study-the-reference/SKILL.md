@@ -1,6 +1,7 @@
 ---
 name: study-the-reference
-description: "How to download, play and read Dash's original 'fighter' game, without copying it: what makes it fun, and how it does each thing. Use before designing a new game or a fight, to see the bar the game is held to; when the user asks how the original works or says a game is less fun than the original; when the user wants a feature the original has and the starter lacks (enemies, cannon, missiles, dodge and slow motion, crash and ejection, parachute, clouds that part, wake on the sea, glow and film grain, sound, tutorial, touch or gamepad controls, a richer cockpit with radar and parallax); or asks how to get the game's source from the Forge share link."
+description: "Downloads and reads Dash's original fighter game, from its Forge share link, to learn from it without copying it. Use before designing a new game, when asked how the original works, or when a game feels less fun than it. Not for building the feature itself (use the skill for that part of the code)."
+license: MIT
 ---
 
 # Studying Dash's game

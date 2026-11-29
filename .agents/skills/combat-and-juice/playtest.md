@@ -1,5 +1,7 @@
 # Testing fun without a person
 
+Contents: What the game must expose · Scripted pilots · Rules for `states.js` · The tutorial.
+
 A person feels in ten seconds what is wrong with a fight. An agent has to measure it. Three tools do most of the work: pilots written as code, a few numbers, and rules in `states.js`. The method is this kit's own. The tutorial at the end is Dash's design.
 
 ## What the game must expose

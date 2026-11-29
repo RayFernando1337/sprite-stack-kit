@@ -73,6 +73,8 @@ Other replies shaped how [`docs/how-it-works.md`](docs/how-it-works.md) is writt
 - write down states and rules, check every path, and report a broken rule as the shortest path in the reader's words (`scripts/states.mjs`, after pstack's formal verification and statechart skills, which use TLA+)
 - a check must be seen to fail before it is trusted, and a rule is never weakened to get a pass
 - work in small units that each end in a check, and prefer taking away to adding
+- a playbook step the agent leaves out stays in its todo list as `skip: <reason>`, so the person sees what was skipped and why (`.agents/skills/sprite-stack-game/SKILL.md`)
+- name sibling skills by a path relative to the skill's own file, so links still work wherever the skills are installed
 
 **Anthropic** publishes guidance on writing for current models, which is why `AGENTS.md` is short and the detail sits in skills that are read when needed: [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) by Thariq Shihipar, and [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
 

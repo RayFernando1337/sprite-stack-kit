@@ -1,0 +1,22 @@
+[
+  {"query": "I want to make a game like that pixel fighter jet thing, but with a boat", "accept": ["sprite-stack-game"]},
+  {"query": "Read START.md and follow it. I want to make a game.", "accept": ["sprite-stack-game"]},
+  {"query": "make it a dragon flying over a desert instead of a jet", "accept": ["sprite-stack-game"]},
+  {"query": "how does this fake 3D trick work without polygons?", "accept": ["sprite-stack-game"]},
+  {"query": "the plane clips through the hills when I dive", "accept": ["sprite-stack-game", "game-feel", "one-camera-views"]},
+  {"query": "turn my four-view car drawing into a stacked model", "accept": ["sprite-stack-models", "sprite-stack-game"]},
+  {"query": "add snowy mountains and a frozen lake to the world", "accept": ["stacked-terrain", "sprite-stack-game"]},
+  {"query": "add an isometric camera view", "accept": ["one-camera-views", "sprite-stack-game"]},
+  {"query": "put a score and a health bar on the screen", "accept": ["cockpit-and-hud", "sprite-stack-game"]},
+  {"query": "the pixels look blurry on my retina laptop", "accept": ["software-framebuffer", "sprite-stack-game"]},
+  {"query": "steering feels floaty, make the turns snappier and add gamepad support", "accept": ["game-feel", "sprite-stack-game"]},
+  {"query": "the game works but it's kind of boring, add enemies that shoot back", "accept": ["combat-and-juice", "sprite-stack-game"]},
+  {"query": "after you switch views and roll at the same time the camera gets stuck", "accept": ["verify-states", "one-camera-views", "sprite-stack-game"]},
+  {"query": "is this change done? make sure nothing broke", "accept": ["check-your-work", "sprite-stack-game"]},
+  {"query": "how did Dash do the missile dodge in his original game?", "accept": ["study-the-reference", "sprite-stack-game"]},
+  {"query": "write a Three.js scene with a rotating cube", "accept": ["none"]},
+  {"query": "translate the README into Japanese", "accept": ["none"]},
+  {"query": "set up GitHub Actions to run bun test on every push", "accept": ["none"]},
+  {"query": "draw me a pixel art avatar as a PNG", "accept": ["none"]},
+  {"query": "fix the CSS on my React landing page", "accept": ["none"]}
+]

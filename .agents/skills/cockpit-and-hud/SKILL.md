@@ -1,6 +1,7 @@
 ---
 name: cockpit-and-hud
-description: "How the cockpit and its instruments are drawn in sprite-stack-kit: layers painted once per frame size and stamped every frame, a layout that scales to any screen, live instruments drawn from the game's gauges (map, attitude ball, compass tape, needles, lamps, number read-outs), a head-up display that stays on the real horizon, and the small pixel drawing tools and 3 × 5 font in paint.js. Use when changing how the cockpit looks, adding or changing a dial, screen, lamp or read-out, adding a radar, adding any in-picture HUD such as a score, a health bar, a minimap or a crosshair, or drawing pixel text or numbers into the picture."
+description: "Draws the cockpit, gauges, head-up display, radar, score and any in-picture display or pixel text. Use when adding an instrument or display, or when the dashboard breaks at a phone size."
+license: MIT
 ---
 
 # The cockpit and in-picture displays
